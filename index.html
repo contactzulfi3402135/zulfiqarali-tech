@@ -1,0 +1,208 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zulfiqar Ali — Full-Stack Developer, Faisalabad</title>
+<meta name="description" content="Websites, SaaS products, Shopify stores and AI agents. Fixed price. Replies in minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Fraunces:ital,opsz,wght@1,9..144,500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--paper:#f3ede1;--ink:#1c1710;--clay:#b3502e}
+body{background:var(--paper);color:var(--ink);font-family:Archivo,Arial,sans-serif;overflow-x:hidden}
+#film{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.grain{position:fixed;inset:-50%;z-index:3;pointer-events:none;opacity:.06;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 8s steps(10) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-2%,2%)}50%{transform:translate(2%,-2%)}75%{transform:translate(-1%,-1%)}}
+#bar{position:fixed;top:0;left:0;height:2px;background:var(--clay);z-index:20;width:0}
+header{position:fixed;top:0;left:0;right:0;z-index:15;display:flex;justify-content:space-between;align-items:flex-start;padding:18px 24px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;mix-blend-mode:difference;color:#f3ede1}
+header a{color:inherit;text-decoration:none;border:1px solid currentColor;border-radius:99px;padding:9px 16px}
+header .mid{text-align:center}
+main{position:relative;z-index:2}
+section{padding:0 6vw}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9vh}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+h1{font-size:clamp(64px,13.5vw,205px);line-height:.88;font-weight:900;letter-spacing:-.035em;text-transform:uppercase}
+h1 .it,h2 .it{font-family:Fraunces,serif;font-style:italic;font-weight:500;text-transform:none;letter-spacing:-.01em;color:var(--clay)}
+.hero p{font-size:clamp(17px,2.2vw,23px);line-height:1.5;max-width:560px;margin-top:26px;font-weight:500}
+.cue{margin-top:40px}
+.work{padding-top:16vh;padding-bottom:10vh}
+.work h2,.manifesto h2{font-size:clamp(40px,7vw,96px);line-height:.95;font-weight:900;letter-spacing:-.025em;text-transform:uppercase;margin:16px 0 48px}
+.row{display:grid;grid-template-columns:64px 1fr auto auto;gap:20px;align-items:baseline;padding:30px 4px;border-top:1px solid rgba(28,23,16,.35);text-decoration:none;color:inherit;transition:padding .35s,background .35s}
+.row:last-child{border-bottom:1px solid rgba(28,23,16,.35)}
+.row:hover{padding-left:18px;background:rgba(179,80,46,.07)}
+.row .n{font-family:"IBM Plex Mono",monospace;font-size:12px}
+.row .t{font-size:clamp(30px,5.4vw,72px);font-weight:900;letter-spacing:-.025em;text-transform:uppercase;line-height:1}
+.row .d{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;text-align:right}
+.row .p{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--clay);white-space:nowrap}
+.row small{display:block;font-size:15px;font-weight:500;text-transform:none;letter-spacing:0;opacity:.8;margin-top:10px;max-width:520px;line-height:1.5}
+.manifesto{padding-top:14vh;padding-bottom:14vh}
+.manifesto .line{font-size:clamp(30px,5.6vw,76px);font-weight:900;line-height:1.08;letter-spacing:-.02em;text-transform:uppercase}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin-top:64px;border-top:1px solid rgba(28,23,16,.35)}
+.fact{padding:22px 18px 22px 0;border-bottom:1px solid rgba(28,23,16,.2)}
+.fact b{display:block;font-size:22px;margin-top:8px}
+.contact{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:12vh;padding-bottom:8vh}
+.contact .big{font-size:clamp(44px,9vw,140px);font-weight:900;line-height:.92;letter-spacing:-.03em;text-transform:uppercase}
+.mail{display:inline-block;margin-top:44px;font-size:clamp(17px,3.4vw,34px);font-weight:700;color:var(--clay);text-decoration:none;border-bottom:3px solid var(--clay);padding-bottom:6px;word-break:break-all}
+footer{position:relative;z-index:2;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 6vw 96px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+#counter{position:fixed;right:24px;bottom:22px;z-index:15;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;mix-blend-mode:difference;color:#f3ede1}
+@media(max-width:760px){
+ header .mid{display:none}
+ .row{grid-template-columns:36px 1fr auto}.row .d{display:none}
+ footer{padding-bottom:110px}
+ #counter{bottom:84px}
+}
+@media(prefers-reduced-motion:reduce){.grain{animation:none}}
+
+#curtain{position:fixed;inset:0;z-index:50;background:var(--paper);display:flex;align-items:center;justify-content:center;pointer-events:none}
+#curtain span{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase}
+.marquee{overflow:hidden;white-space:nowrap;padding:26px 0;border-top:1px solid rgba(28,23,16,.35);border-bottom:1px solid rgba(28,23,16,.35);position:relative;z-index:2}
+.mtrack{display:inline-flex;will-change:transform}
+.mtrack span{font-size:clamp(28px,4.6vw,58px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;padding-right:48px}
+.mtrack .it{font-family:Fraunces,serif;font-style:italic;font-weight:500;text-transform:none;color:var(--clay)}
+.row .t{position:relative;display:inline-block}
+.mail{position:relative}
+header a{will-change:transform}
+</style></head><body>
+<canvas id="film" aria-hidden="true"></canvas><div class="grain"></div><div id="bar"></div>
+<header>
+ <div>Zulfiqar Ali<br>[Faisalabad, PK]</div>
+ <div class="mid">Full-stack · Web · Shopify<br>Developer</div>
+ <a href="mailto:contact.zulfi3402135@icloud.com">✉ Start a project</a>
+</header>
+<div id="counter">00 / 04</div>
+<div id="curtain"><span>Zulfiqar Ali — Faisalabad</span></div>
+<main>
+<section class="hero" data-stage="0">
+ <div class="mono" id="clock">Faisalabad — --:--:-- PKT</div>
+ <h1>Zulfiqar<br><span class="it">Ali</span></h1>
+ <p>I build websites, SaaS products, Shopify stores and AI agents for clients in every time zone. One drop of an idea from you — I turn it into the whole product. Stir the water, then scroll.</p>
+ <div class="mono cue">Scroll ↓ &nbsp;·&nbsp; Fixed price &nbsp;·&nbsp; Replies in minutes</div>
+</section>
+<div class="marquee" aria-hidden="true"><div class="mtrack" id="mtrack"></div></div>
+
+<section class="work" data-stage="1">
+ <div class="mono">Selected work — what I build</div>
+ <h2>The <span class="it">index</span></h2>
+ <a class="row" href="mailto:contact.zulfi3402135@icloud.com?subject=Website%20project"><span class="n">01</span><span class="t">Websites<small>Designed, built and launched for your business. Never a template, fast on every phone.</small></span><span class="d">Design / Build<br>1–3 weeks</span><span class="p">from $350</span></a>
+ <a class="row" href="mailto:contact.zulfi3402135@icloud.com?subject=SaaS%20project"><span class="n">02</span><span class="t">SaaS products<small>Dashboards, logins, payments — the whole product, ready for paying users.</small></span><span class="d">Full-stack<br>3–6 weeks</span><span class="p">from $750</span></a>
+ <a class="row" href="mailto:contact.zulfi3402135@icloud.com?subject=Shopify%20store"><span class="n">03</span><span class="t">Shopify stores<small>A store that looks like your brand and sells while you sleep.</small></span><span class="d">Store / Checkout<br>1–3 weeks</span><span class="p">from $250</span></a>
+ <a class="row" href="mailto:contact.zulfi3402135@icloud.com?subject=AI%20agent"><span class="n">04</span><span class="t">AI agents<small>Agents that answer customers, book, follow up and do the repetitive work, day and night.</small></span><span class="d">Automation<br>1–2 weeks</span><span class="p">from $250</span></a>
+</section>
+
+<section class="manifesto" data-stage="2">
+ <div class="mono">How I work</div>
+ <div class="line">No template.</div>
+ <div class="line">No agency <span class="it">telephone game.</span></div>
+ <div class="line">You talk to the person</div>
+ <div class="line">who builds it.</div>
+ <div class="facts">
+  <div class="fact"><span class="mono">Based</span><b>Faisalabad, Pakistan</b></div>
+  <div class="fact"><span class="mono">Time zone</span><b>UTC+5 · all zones</b></div>
+  <div class="fact"><span class="mono">Languages</span><b>English / Urdu</b></div>
+  <div class="fact"><span class="mono">Reply time</span><b>Minutes to one hour</b></div>
+  <div class="fact"><span class="mono">Pricing</span><b>Fixed, agreed first</b></div>
+  <div class="fact"><span class="mono">Stack</span><b>Web · SaaS · Shopify · AI</b></div>
+ </div>
+</section>
+
+<section class="contact" data-stage="3">
+ <div class="mono">04 — Your move</div>
+ <div class="big">Drop me<br><span class="it">your idea.</span></div>
+ <div><a class="mail" href="mailto:contact.zulfi3402135@icloud.com?subject=My%20project">✉ contact.zulfi3402135@icloud.com</a></div>
+</section>
+</main>
+<footer><span>© 2026 Zulfiqar Ali</span><span id="clock2">Faisalabad --:-- PKT</span><span>Ink: WebGL fluid · Motion: GSAP</span></footer>
+
+<script src="assets/fluid.js"></script>
+<script src="assets/gsap.min.js"></script><script src="assets/lenis.min.js"></script>
+<script src="assets/ScrollTrigger.min.js"></script>
+<script>
+function tick(){
+ const t=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Karachi',hour12:false});
+ document.getElementById('clock').textContent='Faisalabad — '+t+' PKT';
+ document.getElementById('clock2').textContent='Faisalabad '+t.slice(0,5)+' PKT';
+}
+tick();setInterval(tick,1000);
+
+const stageColors=[[0.30,0.08,0.02],[0.30,0.08,0.02],[0.12,0.10,0.08],[0.30,0.08,0.02]];
+const counter=document.getElementById('counter');
+const io=new IntersectionObserver(function(es){es.forEach(function(e){
+ if(!e.isIntersecting)return;
+ const i=+e.target.dataset.stage;
+ counter.textContent='0'+i+' / 04';
+ if(window.inkDrop&&stageColors[i]){
+   inkDrop(0.72,0.66,stageColors[i],-220,-380);
+   setTimeout(()=>inkDrop(0.24,0.32,stageColors[i],300,160),400);
+ }
+})},{threshold:.35});
+document.querySelectorAll('[data-stage]').forEach(function(s){io.observe(s)});
+
+let lastY=scrollY;
+addEventListener('scroll',function(){
+ const max=document.documentElement.scrollHeight-innerHeight;
+ document.getElementById('bar').style.width=(max>0?scrollY/max*100:0)+'%';
+ const dy=scrollY-lastY;lastY=scrollY;
+ if(window.inkStir&&Math.abs(dy)>2)inkStir(0.5+Math.sin(scrollY*0.002)*0.28,0.5,Math.sin(scrollY*0.004)*260,-dy*5);
+},{passive:true});
+
+let px=0,py=0;
+addEventListener('pointermove',function(e){
+ const dx=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;
+ if(window.inkStir&&(Math.abs(dx)+Math.abs(dy)>7))inkStir(e.clientX/innerWidth,1-e.clientY/innerHeight,dx*3.5,-dy*3.5);
+},{passive:true});
+addEventListener('pointerdown',function(e){
+ if(e.target.closest('a'))return;
+ if(window.inkDrop)inkDrop(e.clientX/innerWidth,1-e.clientY/innerHeight,[0.30,0.08,0.02],0,-300);
+});
+
+if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ gsap.registerPlugin(ScrollTrigger);
+ // Lenis smooth scroll (Webflow feel)
+ if(window.Lenis){
+   const lenis=new Lenis({lerp:.09,duration:1.2,smoothWheel:true,syncTouch:false});
+   lenis.on('scroll',ScrollTrigger.update);
+   gsap.ticker.add(function(t){lenis.raf(t*1000)});
+   gsap.ticker.lagSmoothing(0);
+ }
+ // load choreography: curtain exit + hero rise
+ const tl=gsap.timeline();
+ tl.from('#curtain span',{opacity:0,y:14,duration:.45,ease:'power3.out'})
+   .to('#curtain',{yPercent:-100,duration:.9,ease:'expo.inOut'},'+=.25')
+   .from('h1',{yPercent:26,opacity:0,rotate:1.5,duration:1.05,ease:'expo.out'},'-=.45')
+   .from('.hero p,.hero .cue,.hero .mono',{y:36,opacity:0,duration:.9,stagger:.09,ease:'expo.out'},'-=.7')
+   .from('header',{y:-24,opacity:0,duration:.7,ease:'power3.out'},'-=.7');
+ // marquee
+ const words='Websites ✦ SaaS products ✦ Shopify stores ✦ AI agents ✦ ';
+ const half=('<span>'+words.replace(/✦/g,'<i class="it">✦</i>')+'</span>').repeat(3);
+ document.getElementById('mtrack').innerHTML=half+half;
+ const mq=gsap.to('#mtrack',{xPercent:-50,repeat:-1,ease:'none',duration:22});
+ ScrollTrigger.create({onUpdate:function(self){
+   const v=Math.min(Math.abs(self.getVelocity())/900,1);
+   gsap.to('#mtrack',{skewX:gsap.utils.clamp(-4,4,self.getVelocity()/-350),duration:.4,overwrite:'auto'});
+   mq.timeScale(1+v*1.4);
+ }});
+ // magnetic CTA + cursor ring (desktop)
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+   document.querySelectorAll('header a,.mail').forEach(function(el){
+     const xTo=gsap.quickTo(el,'x',{duration:.4,ease:'power3'}),yTo=gsap.quickTo(el,'y',{duration:.4,ease:'power3'});
+     el.addEventListener('pointermove',function(e){
+       const r=el.getBoundingClientRect();
+       xTo(gsap.utils.clamp(-22,22,(e.clientX-r.left-r.width/2)*.35));
+       yTo(gsap.utils.clamp(-16,16,(e.clientY-r.top-r.height/2)*.35));
+     });
+     el.addEventListener('pointerleave',function(){
+       gsap.to(el,{x:0,y:0,duration:.7,ease:'elastic.out(1,0.4)'});
+     });
+   });
+ }
+ // parallax: hero text drifts slower than scroll
+ gsap.to('.hero',{yPercent:10,opacity:.25,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.8}});
+
+ gsap.utils.toArray('.row').forEach(function(r,i){
+   gsap.from(r,{y:56,opacity:0,duration:.85,delay:i*.06,ease:'power3.out',
+     scrollTrigger:{trigger:r,start:'top 88%'}});
+ });
+ gsap.utils.toArray('.manifesto .line').forEach(function(l){
+   gsap.fromTo(l,{opacity:.14,x:-24},{opacity:1,x:0,ease:'none',
+     scrollTrigger:{trigger:l,start:'top 85%',end:'top 45%',scrub:.6}});
+ });
+ gsap.from('.contact .big',{yPercent:30,opacity:0,duration:1,ease:'power4.out',
+   scrollTrigger:{trigger:'.contact',start:'top 65%'}});
+}
+</script></body></html>

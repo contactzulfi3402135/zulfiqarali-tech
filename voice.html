@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zulfiqar Ali — Talk to it</title>
+<meta name="description" content="Don't click. Talk. Zulfiqar Ali's portfolio listens — ask about websites, SaaS, Shopify stores and AI agents out loud, and it answers out loud.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Space Grotesk",system-ui,sans-serif;color:#f4f6fb;
+background:radial-gradient(1000px 640px at 50% 30%,#1d2b4d 0%,#0b1120 62%,#060a14 100%);overflow-x:hidden}
+.top{display:flex;justify-content:space-between;gap:14px;padding:20px clamp(16px,4vw,44px);
+font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:#8fa0bd;flex-wrap:wrap}
+.top b{color:#fff}
+.stage{max-width:900px;margin:0 auto;padding:3vh 20px 8vh;text-align:center}
+h1{font-family:"Archivo Black",sans-serif;font-size:clamp(42px,7vw,88px);line-height:1.02;margin:10px 0 18px}
+h1 .hl{color:#4dd8ff}
+.lede{color:#b9c6dc;font-size:18px;line-height:1.65;max-width:36em;margin:0 auto}
+.orb-wrap{position:relative;width:300px;height:300px;margin:44px auto 10px}
+#orb{position:absolute;inset:0;width:100%;height:100%}
+#mic{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:118px;height:118px;border-radius:50%;
+border:0;background:#4dd8ff;color:#04121d;font-size:44px;cursor:pointer;box-shadow:0 18px 60px rgba(77,216,255,.45);transition:transform .15s}
+#mic:hover{transform:translate(-50%,-50%) scale(1.05)}
+#mic.listening{background:#ff5d47;color:#fff;box-shadow:0 18px 60px rgba(255,93,71,.55)}
+.status{font-family:"IBM Plex Mono",monospace;letter-spacing:.22em;font-size:12.5px;color:#4dd8ff;min-height:20px}
+.transcript{min-height:34px;font-size:20px;color:#dfe8f7;margin:18px auto 6px;max-width:34em}
+.transcript span{color:#8fa0bd}
+.answer{background:rgba(19,30,54,.85);border:1.5px solid #2a4066;border-radius:24px;padding:30px;margin:26px auto 0;max-width:680px;text-align:left}
+.answer small{font-family:"IBM Plex Mono",monospace;letter-spacing:.2em;color:#4dd8ff;font-size:11.5px}
+.answer h2{font-family:"Archivo Black",sans-serif;font-size:29px;margin:12px 0 10px;line-height:1.15}
+.answer p{margin:0;color:#b9c6dc;line-height:1.65;font-size:16px}
+.answer .price{font-family:"IBM Plex Mono",monospace;font-weight:600;color:#ffb02e;margin-top:16px}
+.answer a{display:inline-block;margin-top:20px;background:#ffb02e;color:#160d02;font-weight:700;padding:15px 30px;border-radius:999px;text-decoration:none}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.chips button{background:transparent;color:#dfe8f7;border:1.5px solid #2a4066;border-radius:999px;padding:12px 22px;
+font-family:"IBM Plex Mono",monospace;font-size:13px;cursor:pointer}
+.chips button:hover{border-color:#4dd8ff;color:#4dd8ff}
+.note{color:#7186a8;font-size:13.5px;margin-top:24px;font-family:"IBM Plex Mono",monospace}
+</style>
+</head>
+<body>
+<div class="top">
+  <span><b>ZULFIQAR ALI</b> · FULL-STACK DEVELOPER / WEB DESIGNER / SHOPIFY DEVELOPER</span>
+  <span>FAISALABAD · <span id="clock">--:--</span> PKT</span>
+</div>
+
+<div class="stage">
+  <h1>Don't click.<br><span class="hl">Talk to it.</span></h1>
+  <p class="lede">I'm Zulfiqar Ali. Every portfolio you've seen, you read. This one listens. Press the microphone and ask me out loud — <em>"What do you build?" "How much is a Shopify store?" "Who are you?"</em> — and I'll answer out loud.</p>
+
+  <div class="orb-wrap">
+    <canvas id="orb" width="600" height="600"></canvas>
+    <button id="mic" aria-label="Start voice input">🎙</button>
+  </div>
+  <div class="status" id="status">PRESS THE MICROPHONE · THEN SPEAK</div>
+  <div class="transcript" id="transcript"><span>Your words will appear here…</span></div>
+
+  <div class="answer" aria-live="polite">
+    <small id="a-kicker">ZULFIQAR · LISTENING</small>
+    <h2 id="a-title">Ask me anything about the work.</h2>
+    <p id="a-desc">Websites, SaaS products, Shopify stores, AI agents, prices, timelines, where I am, how fast I reply. Speak it, or tap a question below if your browser has no microphone.</p>
+    <div class="price" id="a-price">ENGLISH · اردو بھی چلے گی</div>
+    <a href="mailto:contact.zulfi3402135@icloud.com?subject=Start%20a%20project">Start a project →</a>
+  </div>
+
+  <div class="chips">
+    <button data-ask="who">Who are you?</button>
+    <button data-ask="websites">Websites</button>
+    <button data-ask="saas">SaaS</button>
+    <button data-ask="shopify">Shopify store</button>
+    <button data-ask="agents">AI agents</button>
+    <button data-ask="price">Prices</button>
+    <button data-ask="hire">Hire you</button>
+  </div>
+  <p class="note" id="support-note">VOICE RUNS IN YOUR BROWSER · NOTHING IS RECORDED OR SENT ANYWHERE</p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const clock=()=>$("clock").textContent=
+  new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Karachi"}).format(new Date());
+clock(); setInterval(clock,30000);
+
+const ANSWERS={
+ who:{k:"WHO",t:"Zulfiqar Ali, Faisalabad.",d:"Full-stack developer, web designer and Shopify developer. One person designs it, builds it, tests it and ships it — replies in minutes to one hour, any time zone.",p:"ENGLISH · URDU · UTC+5",
+  say:"I am Zulfiqar Ali, a full stack developer, web designer and Shopify developer from Faisalabad, Pakistan. One person designs it, builds it, tests it and ships it."},
+ websites:{k:"WEBSITES",t:"Websites that get contacted.",d:"Designed and built end to end — fast on any phone, found on Google, one clear way for customers to reach you.",p:"FROM $350 · 1–3 WEEKS",
+  say:"Websites, designed and built end to end, fast on any phone. From three hundred and fifty dollars, one to three weeks."},
+ saas:{k:"SAAS",t:"SaaS products, full-stack.",d:"Accounts, database, billing and the core flow your customers pay for. No hand-offs between designer, frontend and backend — it's all me.",p:"FROM $750 · 3–6 WEEKS",
+  say:"SaaS products, full stack. Accounts, database, billing, and the core flow your customers pay for. From seven hundred and fifty dollars."},
+ shopify:{k:"SHOPIFY",t:"Shopify stores that sell.",d:"Theme design and development: product pages that load fast, a checkout that doesn't leak, prices re-checked before payment.",p:"FROM $250 · 1–3 WEEKS",
+  say:"Shopify stores that sell. Theme design and development, fast product pages, clean checkout. From two hundred and fifty dollars."},
+ agents:{k:"AI AGENTS",t:"Agents that never sleep.",d:"AI agents answering bookings and support in your voice while you sleep, with a clean handoff to a human when it matters.",p:"FROM $250 · 1–2 WEEKS",
+  say:"AI agents that answer bookings and support while you sleep, with a clean handoff to a human. From two hundred and fifty dollars."},
+ price:{k:"PRICES",t:"Fixed price, in writing.",d:"Websites from $350, SaaS from $750, Shopify stores and AI agents from $250. A $50 audit is credited to the build, so the number never moves after we agree it.",p:"$50 AUDIT · CREDITED TO BUILD",
+  say:"Fixed price in writing. Websites from three fifty, SaaS from seven fifty, stores and agents from two fifty."},
+ hire:{k:"HIRE",t:"One message starts it.",d:"Tell me what you want built, who it's for, and any date that matters. You'll get a scoped, fixed price back — usually within the hour.",p:"CONTACT.ZULFI3402135@ICLOUD.COM",
+  say:"One message starts it. Tell me what you want built, and you will get a scoped, fixed price back, usually within the hour."},
+ unknown:{k:"HEARD YOU",t:"I build four things well.",d:"Try asking about websites, SaaS, Shopify stores, AI agents, or prices — or ask who I am.",p:"SAY: WEBSITES · SAAS · SHOPIFY · AGENTS",
+  say:"I build four things well. Ask me about websites, SaaS, Shopify stores, AI agents, or prices."},
+};
+function answer(key,speak=true){
+  const a=ANSWERS[key];
+  $("a-kicker").textContent="ZULFIQAR · "+a.k;
+  $("a-title").textContent=a.t;
+  $("a-desc").textContent=a.d;
+  $("a-price").textContent=a.p;
+  if(speak&&"speechSynthesis"in window){
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(a.say);
+    u.rate=1.02; u.pitch=0.95;
+    speechSynthesis.speak(u);
+  }
+}
+function route(text){
+  const s=text.toLowerCase();
+  if(/shopify|store|shop|e-?commerce|dukan/.test(s))return"shopify";
+  if(/saas|app|software|platform|dashboard/.test(s))return"saas";
+  if(/agent|chatbot|bot|ai|automation/.test(s))return"agents";
+  if(/price|cost|charge|much|rate|budget|paisa|qeemat/.test(s))return"price";
+  if(/hire|start|contact|email|work with|project/.test(s))return"hire";
+  if(/who|name|where|from|you|zulfiqar|kaun/.test(s))return"who";
+  if(/website|web|site|design|landing/.test(s))return"websites";
+  return"unknown";
+}
+document.querySelectorAll("[data-ask]").forEach(b=>{
+  b.onclick=()=>{
+    $("transcript").textContent="“"+b.textContent+"”";
+    answer(b.dataset.ask);
+  };
+});
+
+// orb visualiser
+const orb=$("orb"), octx=orb.getContext("2d");
+let energy=0.25, listening=false;
+function drawOrb(now){
+  octx.clearRect(0,0,600,600);
+  energy+= ((listening?0.95:0.25)-energy)*0.06;
+  for(let ring=0;ring<3;ring++){
+    octx.beginPath();
+    for(let a=0;a<=Math.PI*2+0.05;a+=0.05){
+      const wob=Math.sin(a*5+now/420+ring*1.7)*14*energy
+               +Math.sin(a*9-now/300)*7*energy;
+      const r=118+ring*42+wob;
+      const x=300+Math.cos(a)*r, y=300+Math.sin(a)*r;
+      a===0?octx.moveTo(x,y):octx.lineTo(x,y);
+    }
+    octx.closePath();
+    octx.strokeStyle=`rgba(77,216,255,${0.75-ring*0.22})`;
+    octx.lineWidth=3-ring*0.6;
+    octx.stroke();
+  }
+  requestAnimationFrame(drawOrb);
+}
+requestAnimationFrame(drawOrb);
+
+// speech recognition
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){
+  $("support-note").textContent="THIS BROWSER HAS NO VOICE INPUT · TAP A QUESTION BELOW — ANSWERS STILL SPEAK";
+  $("status").textContent="TAP A QUESTION · OR OPEN IN CHROME TO TALK";
+}
+let rec=null;
+$("mic").onclick=()=>{
+  if(!SR){answer("unknown");return;}
+  if(listening){rec&&rec.stop();return;}
+  rec=new SR();
+  rec.lang="en-US"; rec.interimResults=true; rec.maxAlternatives=1;
+  rec.onstart=()=>{
+    listening=true;
+    $("mic").classList.add("listening");
+    $("status").textContent="LISTENING… SPEAK NOW";
+  };
+  rec.onresult=e=>{
+    let text="";
+    for(const r of e.results)text+=r[0].transcript;
+    $("transcript").textContent="“"+text+"”";
+    if(e.results[e.results.length-1].isFinal)answer(route(text));
+  };
+  rec.onerror=e=>{
+    $("status").textContent=e.error==="not-allowed"
+      ?"MICROPHONE BLOCKED · ALLOW IT, OR TAP A QUESTION"
+      :"DIDN'T CATCH THAT · PRESS AND TRY AGAIN";
+  };
+  rec.onend=()=>{
+    listening=false;
+    $("mic").classList.remove("listening");
+    if($("status").textContent.startsWith("LISTENING"))
+      $("status").textContent="PRESS THE MICROPHONE · ASK ANOTHER";
+  };
+  rec.start();
+};
+</script>
+</body>
+</html>
