@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zulfiqar Ali — The Swarm</title>
-<meta name="description" content="One man. Four thousand particles. Zulfiqar Ali, Full-Stack Developer for SaaS and AI products, builds websites, SaaS products, Shopify stores and automated agents from Faisalabad, Pakistan.">
+<meta name="description" content="One man. Four thousand particles. Zulfiqar Ali, Full-Stack Developer for SaaS and AI products, builds websites, SaaS products, Shopify stores and automated agents working worldwide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -30,7 +30,7 @@ html,body{margin:0;height:100%;background:#050507;color:#f2f2ee;font-family:"Spa
 <canvas id="swarm" aria-label="Interactive particle swarm forming Zulfiqar Ali's portfolio"></canvas>
 <div class="top">
   <span><b>ZULFIQAR ALI</b><span class="dot">.</span> FULL-STACK DEVELOPER — SAAS &amp; AI PRODUCTS</span>
-  <span>FAISALABAD, PAKISTAN · <span id="clock">--:--</span> PKT · EN / UR</span>
+  <span><span id="clock">--:--</span> · EN</span>
 </div>
 <p class="hint">CLICK ANYWHERE FOR THE NEXT WORD</p>
 <div class="caption">
@@ -66,7 +66,7 @@ let mouse = { x:-9999, y:-9999 };
 let autoTimer = null;
 
 const clock = () => document.getElementById("clock").textContent =
-  new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Karachi"}).format(new Date());
+  new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"UTC"}).format(new Date());
 clock(); setInterval(clock, 30000);
 
 function resize(){
