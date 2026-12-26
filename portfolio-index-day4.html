@@ -1,0 +1,253 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zulfiqar Ali — Full-Stack Developer</title>
+<meta name="description" content="Websites, SaaS products, Shopify stores and AI agents. Fixed price. Replies in minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Fraunces:ital,opsz,wght@1,9..144,500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--paper:#f3ede1;--ink:#1c1710;--clay:#b3502e}
+body{background:var(--paper);color:var(--ink);font-family:Archivo,Arial,sans-serif;overflow-x:hidden}
+#film{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.grain{position:fixed;inset:-50%;z-index:3;pointer-events:none;opacity:.06;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 8s steps(10) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-2%,2%)}50%{transform:translate(2%,-2%)}75%{transform:translate(-1%,-1%)}}
+#bar{position:fixed;top:0;left:0;height:2px;background:var(--clay);z-index:20;width:0}
+header{position:fixed;top:0;left:0;right:0;z-index:15;display:flex;justify-content:space-between;align-items:flex-start;padding:18px 24px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;mix-blend-mode:difference;color:#f3ede1}
+header a{color:inherit;text-decoration:none;border:1px solid currentColor;border-radius:99px;padding:9px 16px}
+header .mid{text-align:center}
+main{position:relative;z-index:2}
+section{padding:0 6vw}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9vh}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+h1{font-size:clamp(64px,13.5vw,205px);line-height:.88;font-weight:900;letter-spacing:-.035em;text-transform:uppercase}
+h1 .it,h2 .it{font-family:Fraunces,serif;font-style:italic;font-weight:500;text-transform:none;letter-spacing:-.01em;color:var(--clay)}
+.hero p{font-size:clamp(17px,2.2vw,23px);line-height:1.5;max-width:560px;margin-top:26px;font-weight:500}
+.cue{margin-top:40px}
+.work{padding-top:16vh;padding-bottom:10vh}
+.work h2,.manifesto h2{font-size:clamp(40px,7vw,96px);line-height:.95;font-weight:900;letter-spacing:-.025em;text-transform:uppercase;margin:16px 0 48px}
+.row{display:grid;grid-template-columns:64px 1fr auto auto;gap:20px;align-items:baseline;padding:30px 4px;border-top:1px solid rgba(28,23,16,.35);text-decoration:none;color:inherit;transition:padding .35s,background .35s}
+.row:last-child{border-bottom:1px solid rgba(28,23,16,.35)}
+.row:hover{padding-left:18px;background:rgba(179,80,46,.07)}
+.row .n{font-family:"IBM Plex Mono",monospace;font-size:12px}
+.row .t{font-size:clamp(30px,5.4vw,72px);font-weight:900;letter-spacing:-.025em;text-transform:uppercase;line-height:1}
+.row .d{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;text-align:right}
+.row .p{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--clay);white-space:nowrap}
+.row small{display:block;font-size:15px;font-weight:500;text-transform:none;letter-spacing:0;opacity:.8;margin-top:10px;max-width:520px;line-height:1.5}
+.manifesto{padding-top:14vh;padding-bottom:14vh}
+.manifesto .line{font-size:clamp(30px,5.6vw,76px);font-weight:900;line-height:1.08;letter-spacing:-.02em;text-transform:uppercase}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin-top:64px;border-top:1px solid rgba(28,23,16,.35)}
+.fact{padding:22px 18px 22px 0;border-bottom:1px solid rgba(28,23,16,.2)}
+.fact b{display:block;font-size:22px;margin-top:8px}
+.contact{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:12vh;padding-bottom:8vh}
+.contact .big{font-size:clamp(44px,9vw,140px);font-weight:900;line-height:.92;letter-spacing:-.03em;text-transform:uppercase}
+.mail{display:inline-block;margin-top:44px;font-size:clamp(17px,3.4vw,34px);font-weight:700;color:var(--clay);text-decoration:none;border-bottom:3px solid var(--clay);padding-bottom:6px;word-break:break-all}
+footer{position:relative;z-index:2;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 6vw 96px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+#counter{position:fixed;right:24px;bottom:22px;z-index:15;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;mix-blend-mode:difference;color:#f3ede1}
+@media(max-width:760px){
+ header .mid{display:none}
+ .row{grid-template-columns:36px 1fr auto}.row .d{display:none}
+ footer{padding-bottom:110px}
+ #counter{bottom:84px}
+}
+@media(prefers-reduced-motion:reduce){.grain{animation:none}}
+
+#curtain{position:fixed;inset:0;z-index:50;background:var(--paper);display:flex;align-items:center;justify-content:center;pointer-events:none}
+#curtain span{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase}
+.marquee{overflow:hidden;white-space:nowrap;padding:26px 0;border-top:1px solid rgba(28,23,16,.35);border-bottom:1px solid rgba(28,23,16,.35);position:relative;z-index:2}
+.mtrack{display:inline-flex;will-change:transform}
+.mtrack span{font-size:clamp(28px,4.6vw,58px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;padding-right:48px}
+.mtrack .it{font-family:Fraunces,serif;font-style:italic;font-weight:500;text-transform:none;color:var(--clay)}
+.row .t{position:relative;display:inline-block}
+.mail{position:relative}
+header a{will-change:transform}
+</style></head><body>
+<canvas id="film" aria-hidden="true"></canvas><div class="grain"></div><div id="bar"></div>
+<header>
+ <div>Zulfiqar Ali<br>[Full-stack developer]</div>
+ <div class="mid">Full-stack · Web · Shopify<br>Developer</div>
+ <a href="/cdn-cgi/l/email-protection#b5d6dadbc1d4d6c19bcfc0d9d3dc86818587848680f5dcd6d9dac0d19bd6dad8">✉ Start a project</a>
+</header>
+<div id="counter">00 / 04</div>
+<div id="curtain"><span>Zulfiqar Ali</span></div>
+<main>
+<section class="hero" data-stage="0">
+ <div class="mono" id="clock">--:--:--</div>
+ <h1>Zulfiqar<br><span class="it">Ali</span></h1>
+ <p>I build websites, SaaS products, Shopify stores and AI agents for clients in every time zone. One drop of an idea from you — I turn it into the whole product. Stir the water, then scroll.</p>
+ <div class="mono cue">Scroll ↓ &nbsp;·&nbsp; Fixed price &nbsp;·&nbsp; Replies in minutes</div>
+</section>
+<div class="marquee" aria-hidden="true"><div class="mtrack" id="mtrack"></div></div>
+
+<section class="work" data-stage="1">
+ <div class="mono">Selected work — what I build</div>
+ <h2>The <span class="it">index</span></h2>
+ <a class="row" href="/cdn-cgi/l/email-protection#53303c3d273230277d29263f353a60676361626066133a303f3c26377d303c3e6c202631393630276e043631203a273676616323213c39363027"><span class="n">01</span><span class="t">Websites<small>Designed, built and launched for your business. Never a template, fast on every phone.</small></span><span class="d">Design / Build<br>1–3 weeks</span><span class="p">from $350</span></a>
+ <a class="row" href="/cdn-cgi/l/email-protection#f5969a9b81949681db8f8099939cc6c1c5c7c4c6c0b59c96999a8091db969a98ca8680979f909681c8a69494a6d0c7c585879a9f909681"><span class="n">02</span><span class="t">SaaS products<small>Dashboards, logins, payments — the whole product, ready for paying users.</small></span><span class="d">Full-stack<br>3–6 weeks</span><span class="p">from $750</span></a>
+ <a class="row" href="/cdn-cgi/l/email-protection#791a16170d181a0d57030c151f104a4d494b484a4c39101a15160c1d571a1614460a0c1b131c1a0d442a111609101f005c4b490a0d160b1c"><span class="n">03</span><span class="t">Shopify stores<small>A store that looks like your brand and sells while you sleep.</small></span><span class="d">Store / Checkout<br>1–3 weeks</span><span class="p">from $250</span></a>
+ <a class="row" href="/cdn-cgi/l/email-protection#ec8f8382988d8f98c29699808a85dfd8dcdedddfd9ac858f80839988c28f8381d39f998e86898f98d1ada5c9dedc8d8b898298"><span class="n">04</span><span class="t">AI agents<small>Agents that answer customers, book, follow up and do the repetitive work, day and night.</small></span><span class="d">Automation<br>1–2 weeks</span><span class="p">from $250</span></a>
+</section>
+
+<section class="work" data-stage="1">
+ <div class="mono">Projects — live demos</div>
+ <h2>My <span class="it">Work</span></h2>
+ <a class="row" href="https://saathidesk-clinic-ai.contact-zulfi3402135.workers.dev/" target="_blank" rel="noopener"><span class="n">01</span><span class="t">FrontDesk AI — clinic AI<small>AI receptionist demo: WhatsApp booking in English, reminders, patient queue.</small></span><span class="d">AI agent / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://provenance-ledger-estate-platform.contact-zulfi3402135.workers.dev" target="_blank" rel="noopener"><span class="n">02</span><span class="t">Provenance Ledger<small>Estate sales platform demo: lots, provenance records, offers, seller intake, admin desk.</small></span><span class="d">Platform / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://porter-ai-concierge.contact-zulfi3402135.workers.dev" target="_blank" rel="noopener"><span class="n">03</span><span class="t">Porter — AI concierge<small>Multi-tenant concierge demo: hotel, clinic and law firm desks, knowledge citations, human handoff.</small></span><span class="d">AI agent / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://glasshouse-laminates-shopify-ai.contact-zulfi3402135.workers.dev/" target="_blank" rel="noopener"><span class="n">04</span><span class="t">Glasshouse Laminates<small>Shopify demo: product configurator, cart, AI store operator actions and analytics.</small></span><span class="d">Shopify / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://northline-fleet-saas.contact-zulfi3402135.workers.dev" target="_blank" rel="noopener"><span class="n">05</span><span class="t">Northline Dispatch<small>Fleet SaaS demo: live units, corridor map, alerts, maintenance and driver queue.</small></span><span class="d">SaaS / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://foundry-ai-sales-engine.contact-zulfi3402135.workers.dev" target="_blank" rel="noopener"><span class="n">06</span><span class="t">FOUNDRY — AI sales<small>Sales engine demo: lead inbox, qualification, pipeline, meeting booking, ROI calculator.</small></span><span class="d">AI agent / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://registrar-enrollment-saas.contact-zulfi3402135.workers.dev" target="_blank" rel="noopener"><span class="n">07</span><span class="t">Registrar<small>Enrollment SaaS demo: partners, applications, payment plans, receipts and approvals.</small></span><span class="d">SaaS / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://zoho-one-migration-manifest.contact-zulfi3402135.workers.dev/" target="_blank" rel="noopener"><span class="n">08</span><span class="t">Zoho One migration<small>Migration demo: systems audit, roadmap, data mapping, automations, time saved.</small></span><span class="d">Systems / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://vault-clerk-knowledge-agent.contact-zulfi3402135.workers.dev/" target="_blank" rel="noopener"><span class="n">09</span><span class="t">Vault Clerk<small>Knowledge agent demo: permission-sealed sources, cited answers, audit ledger.</small></span><span class="d">AI agent / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://meridian-one-launch-site.contact-zulfi3402135.workers.dev/" target="_blank" rel="noopener"><span class="n">10</span><span class="t">MERIDIAN One<small>Launch site demo: scroll film story, product configurator and waitlist.</small></span><span class="d">Website / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://dispatch-board-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">11</span><span class="t">Dispatch Board<small>Home-services voice dispatch demo: call queue, urgency triage, technician assignment, callback timer.</small></span><span class="d">AI agent / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://ledgerline-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">12</span><span class="t">Ledgerline<small>Invoice collections demo: ageing ledger, reminder sequences, promise-to-pay, cash calculator.</small></span><span class="d">AI agent / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://table-turn-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">13</span><span class="t">Table Turn<small>Restaurant demo: floor-plan booking, waitlist queue, turn-time stats.</small></span><span class="d">Website / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://briefcase-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">14</span><span class="t">Briefcase<small>Legal intake demo: guided steps, document checklist, conflict check, matter summary.</small></span><span class="d">AI agent / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://fitting-note-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">15</span><span class="t">Fitting Note<small>Shopify demo: size finder, fit profile, exchange-first returns, return-rate calculator.</small></span><span class="d">Shopify / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://permit-path-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">16</span><span class="t">Permit Path<small>Contractor SaaS demo: permit pipeline, deadline countdowns, inspections, document checks.</small></span><span class="d">SaaS / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://renewal-room-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">17</span><span class="t">Renewal Room<small>SaaS renewal demo: account health, risk signals, save plays, revenue-at-risk calculator.</small></span><span class="d">SaaS / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://signal-desk-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">18</span><span class="t">Signal Desk<small>Support triage demo: ticket inbox, auto-classify, draft replies, SLA timers.</small></span><span class="d">AI agent / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://course-ledger-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">19</span><span class="t">Course Ledger<small>Creator course demo: cohort seats, curriculum, checkout, student progress.</small></span><span class="d">Website / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://property-pipeline-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">20</span><span class="t">Property Pipeline<small>Real-estate demo: listings, viewing booking, lead scoring, follow-up sequence.</small></span><span class="d">AI agent / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://chairside-recall-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">21</span><span class="t">Chairside Recall<small>Dental demo: recall queue, overdue filters, slot picker, rebooking confirmation.</small></span><span class="d">AI agent / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://return-desk-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">22</span><span class="t">Return Desk<small>Shopify demo: returns receipt, exchange-first choices, revenue-kept calculator.</small></span><span class="d">Shopify / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://intake-room-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">23</span><span class="t">Intake Room<small>Law firm demo: intake form, urgency scoring, routing advice, review queue.</small></span><span class="d">AI agent / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://member-pulse-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">24</span><span class="t">Member Pulse<small>Gym demo: churn board, save actions, high-risk filter, live summary.</small></span><span class="d">SaaS / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://catering-quote-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">25</span><span class="t">Catering Quote<small>Restaurant demo: guest slider, tray quantities, itemised quote builder.</small></span><span class="d">Website / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://site-estimate-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">26</span><span class="t">Site Estimate<small>Contractor demo: estimate lines, change orders, approved-total tracking.</small></span><span class="d">SaaS / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://first-week-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">27</span><span class="t">First Week<small>SaaS demo: onboarding funnel, stalled users, activation nudges.</small></span><span class="d">SaaS / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://showing-route-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">28</span><span class="t">Showing Route<small>Real-estate demo: reorder showing stops, route redraw, drive-time totals.</small></span><span class="d">Website / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://subscription-save-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">29</span><span class="t">Subscription Save<small>Shopify demo: cancel-save wizard with reason-matched offers.</small></span><span class="d">Shopify / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://client-room-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">30</span><span class="t">Client Room<small>Agency demo: white-label client portal, brand re-skin, approvals.</small></span><span class="d">SaaS / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://slot-saver-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">31</span><span class="t">SlotSaver<small>Salon demo: cancelled slot offered down the waitlist, recovered revenue counter.</small></span><span class="d">AI agent / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://warranty-desk-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">32</span><span class="t">WarrantyDesk<small>Appliance demo: claim queue, coverage checklist, approve or deny with reason.</small></span><span class="d">SaaS / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://menu-margin-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">33</span><span class="t">MenuMargin<small>Restaurant demo: dish cost sliders, margin classes on a live quadrant.</small></span><span class="d">Website / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://fix-queue-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">34</span><span class="t">FixQueue<small>Property demo: maintenance tickets, urgency score, contractor assignment.</small></span><span class="d">SaaS / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://bundle-bench-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">35</span><span class="t">BundleBench<small>Shopify demo: bundle builder, discount slider, margin check, store preview.</small></span><span class="d">Shopify / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://callback-board-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">36</span><span class="t">CallBack Board<small>Home-services demo: missed calls, text-back thread, booked jobs, recovered value.</small></span><span class="d">AI agent / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://retry-room-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">37</span><span class="t">RetryRoom<small>SaaS demo: failed-payment retries, dunning timeline, recovered revenue chart.</small></span><span class="d">SaaS / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://sponsor-desk-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">38</span><span class="t">SponsorDesk<small>Creator demo: brand deal pipeline, rate-card calculator, deliverables list.</small></span><span class="d">Website / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://refill-route-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">39</span><span class="t">RefillRoute<small>Pharmacy demo: refill reminders, adherence rings, delivery route order.</small></span><span class="d">SaaS / Demo</span><span class="p">Live ↗</span></a>
+ <a class="row" href="https://seat-fill-contactzulfi3402135.vercel.app" target="_blank" rel="noopener"><span class="n">40</span><span class="t">SeatFill<small>Workshop demo: live seat map, reminder forecast, waitlist promotion.</small></span><span class="d">Website / Demo</span><span class="p">Live ↗</span></a>
+</section>
+
+<section class="manifesto" data-stage="2">
+ <div class="mono">How I work</div>
+ <div class="line">No template.</div>
+ <div class="line">No agency <span class="it">telephone game.</span></div>
+ <div class="line">You talk to the person</div>
+ <div class="line">who builds it.</div>
+ <div class="facts">
+  <div class="fact"><span class="mono">Reach</span><b>Working worldwide</b></div>
+  <div class="fact"><span class="mono">Time zone</span><b>All time zones</b></div>
+  <div class="fact"><span class="mono">Languages</span><b>English</b></div>
+  <div class="fact"><span class="mono">Reply time</span><b>Minutes to one hour</b></div>
+  <div class="fact"><span class="mono">Pricing</span><b>Fixed, agreed first</b></div>
+  <div class="fact"><span class="mono">Stack</span><b>Web · SaaS · Shopify · AI</b></div>
+ </div>
+</section>
+
+<section class="contact" data-stage="3">
+ <div class="mono">04 — Your move</div>
+ <div class="big">Drop me<br><span class="it">your idea.</span></div>
+ <div><a class="mail" href="/cdn-cgi/l/email-protection#e685898892878592c89c938a808fd5d2d6d4d7d5d3a68f858a899382c885898bd99593848c838592dbab9fc3d4d69694898c838592">✉ <span class="__cf_email__" data-cfemail="93f0fcfde7f2f0e7bde9e6fff5faa0a7a3a1a2a0a6d3faf0fffce6f7bdf0fcfe">[email&#160;protected]</span></a></div>
+</section>
+</main>
+<footer><span>© 2026 Zulfiqar Ali</span><span id="clock2"> --:--</span><span>Ink: WebGL fluid · Motion: GSAP</span></footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="assets/fluid.js"></script>
+<script src="assets/gsap.min.js"></script><script src="assets/lenis.min.js"></script>
+<script src="assets/ScrollTrigger.min.js"></script>
+<script>
+function tick(){
+ const t=new Date().toLocaleTimeString('en-GB',{hour12:false});
+ document.getElementById('clock').textContent=''+t+'';
+ document.getElementById('clock2').textContent=' '+t.slice(0,5)+'';
+}
+tick();setInterval(tick,1000);
+
+const stageColors=[[0.30,0.08,0.02],[0.30,0.08,0.02],[0.12,0.10,0.08],[0.30,0.08,0.02]];
+const counter=document.getElementById('counter');
+const io=new IntersectionObserver(function(es){es.forEach(function(e){
+ if(!e.isIntersecting)return;
+ const i=+e.target.dataset.stage;
+ counter.textContent='0'+i+' / 04';
+ if(window.inkDrop&&stageColors[i]){
+   inkDrop(0.72,0.66,stageColors[i],-220,-380);
+   setTimeout(()=>inkDrop(0.24,0.32,stageColors[i],300,160),400);
+ }
+})},{threshold:.35});
+document.querySelectorAll('[data-stage]').forEach(function(s){io.observe(s)});
+
+let lastY=scrollY;
+addEventListener('scroll',function(){
+ const max=document.documentElement.scrollHeight-innerHeight;
+ document.getElementById('bar').style.width=(max>0?scrollY/max*100:0)+'%';
+ const dy=scrollY-lastY;lastY=scrollY;
+ if(window.inkStir&&Math.abs(dy)>2)inkStir(0.5+Math.sin(scrollY*0.002)*0.28,0.5,Math.sin(scrollY*0.004)*260,-dy*5);
+},{passive:true});
+
+let px=0,py=0;
+addEventListener('pointermove',function(e){
+ const dx=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;
+ if(window.inkStir&&(Math.abs(dx)+Math.abs(dy)>7))inkStir(e.clientX/innerWidth,1-e.clientY/innerHeight,dx*3.5,-dy*3.5);
+},{passive:true});
+addEventListener('pointerdown',function(e){
+ if(e.target.closest('a'))return;
+ if(window.inkDrop)inkDrop(e.clientX/innerWidth,1-e.clientY/innerHeight,[0.30,0.08,0.02],0,-300);
+});
+
+if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ gsap.registerPlugin(ScrollTrigger);
+ // Lenis smooth scroll (Webflow feel)
+ if(window.Lenis){
+   const lenis=new Lenis({lerp:.09,duration:1.2,smoothWheel:true,syncTouch:false});
+   lenis.on('scroll',ScrollTrigger.update);
+   gsap.ticker.add(function(t){lenis.raf(t*1000)});
+   gsap.ticker.lagSmoothing(0);
+ }
+ // load choreography: curtain exit + hero rise
+ const tl=gsap.timeline();
+ tl.from('#curtain span',{opacity:0,y:14,duration:.45,ease:'power3.out'})
+   .to('#curtain',{yPercent:-100,duration:.9,ease:'expo.inOut'},'+=.25')
+   .from('h1',{yPercent:26,opacity:0,rotate:1.5,duration:1.05,ease:'expo.out'},'-=.45')
+   .from('.hero p,.hero .cue,.hero .mono',{y:36,opacity:0,duration:.9,stagger:.09,ease:'expo.out'},'-=.7')
+   .from('header',{y:-24,opacity:0,duration:.7,ease:'power3.out'},'-=.7');
+ // marquee
+ const words='Websites ✦ SaaS products ✦ Shopify stores ✦ AI agents ✦ ';
+ const half=('<span>'+words.replace(/✦/g,'<i class="it">✦</i>')+'</span>').repeat(3);
+ document.getElementById('mtrack').innerHTML=half+half;
+ const mq=gsap.to('#mtrack',{xPercent:-50,repeat:-1,ease:'none',duration:22});
+ ScrollTrigger.create({onUpdate:function(self){
+   const v=Math.min(Math.abs(self.getVelocity())/900,1);
+   gsap.to('#mtrack',{skewX:gsap.utils.clamp(-4,4,self.getVelocity()/-350),duration:.4,overwrite:'auto'});
+   mq.timeScale(1+v*1.4);
+ }});
+ // magnetic CTA + cursor ring (desktop)
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+   document.querySelectorAll('header a,.mail').forEach(function(el){
+     const xTo=gsap.quickTo(el,'x',{duration:.4,ease:'power3'}),yTo=gsap.quickTo(el,'y',{duration:.4,ease:'power3'});
+     el.addEventListener('pointermove',function(e){
+       const r=el.getBoundingClientRect();
+       xTo(gsap.utils.clamp(-22,22,(e.clientX-r.left-r.width/2)*.35));
+       yTo(gsap.utils.clamp(-16,16,(e.clientY-r.top-r.height/2)*.35));
+     });
+     el.addEventListener('pointerleave',function(){
+       gsap.to(el,{x:0,y:0,duration:.7,ease:'elastic.out(1,0.4)'});
+     });
+   });
+ }
+ // parallax: hero text drifts slower than scroll
+ gsap.to('.hero',{yPercent:10,opacity:.25,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.8}});
+
+ gsap.utils.toArray('.row').forEach(function(r,i){
+   gsap.from(r,{y:56,opacity:0,duration:.85,delay:i*.06,ease:'power3.out',
+     scrollTrigger:{trigger:r,start:'top 88%'}});
+ });
+ gsap.utils.toArray('.manifesto .line').forEach(function(l){
+   gsap.fromTo(l,{opacity:.14,x:-24},{opacity:1,x:0,ease:'none',
+     scrollTrigger:{trigger:l,start:'top 85%',end:'top 45%',scrub:.6}});
+ });
+ gsap.from('.contact .big',{yPercent:30,opacity:0,duration:1,ease:'power4.out',
+   scrollTrigger:{trigger:'.contact',start:'top 65%'}});
+}
+</script></body></html>
